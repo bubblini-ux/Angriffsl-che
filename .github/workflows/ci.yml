@@ -1,0 +1,44 @@
+# CI / Beispiel-Workflow: baut und prueft die Lektionen.
+# CI / example workflow: builds and checks the lessons.
+#
+# 🐱 Gato Rojo: "Gruener Haken = die Lektionen laufen. / Green check = the lessons run."
+
+name: CI build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:   # von Hand startbar / can be started by hand
+
+jobs:
+  build:
+    name: Lektionen pruefen / check lessons
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code holen / checkout
+        uses: actions/checkout@v4
+
+      - name: Python einrichten / set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lektionen kompilieren / compile the lessons
+        # py_compile prueft die Syntax, ohne input() auszufuehren.
+        # py_compile checks syntax without running input().
+        run: |
+          echo "Kompiliere alle Lektionen / compiling all lessons..."
+          python3 -m py_compile lektionen/*.py
+          echo "OK: alle Lektionen sind gueltiges Python."
+
+      - name: Markdown-Dateien da? / markdown files present?
+        run: |
+          for f in README.md MULTI-AGENT.md Kali-Angriffsl.en.de.md; do
+            if [ ! -f "$f" ]; then
+              echo "FEHLT / MISSING: $f"
+              exit 1
+            fi
+            echo "gefunden / found: $f"
+          done

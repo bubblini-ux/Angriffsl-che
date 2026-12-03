@@ -31,4 +31,11 @@ python3 lektionen/02-wie-heisst.py
 
 Tip: on a keyboard without umlauts, write `ae`, `oe`, `ue` and `ss` instead of `ä`, `ö`, `ü` and `ß` (for example `Angriffsflaeche`, `heisst`).
 
-See also: [`MULTI-AGENT.md`](MULTI-AGENT.md), which is ideas only for now.
+## Sicherheit / Security
+
+- [`Kali-Angriffsl.en.de.md`](Kali-Angriffsl.en.de.md) — eine zweisprachige Lektion über die **Angriffsfläche** (das Thema hinter dem Repo-Namen), erzählt von 🐱 *Gato Rojo / the Red Cat*. Nur eigene oder ausdrücklich erlaubte Systeme. / a bilingual lesson on the **attack surface** (the idea behind the repo name), narrated by 🐱 *Gato Rojo*. Own or explicitly authorized systems only.
+
+## Mehr / More
+
+- [`MULTI-AGENT.md`](MULTI-AGENT.md) — ideas only for now.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — Beispiel-CI: kompiliert die Lektionen bei jedem Push. / example CI: compiles the lessons on every push.
